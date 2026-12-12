@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a3a">
+<title>Battle Dock</title>
+<!-- BATTLE DOCK v2 — LE SPAWN : la Place du Port, où l'on atterrit en entrant dans le jeu. -->
+<style>
+@font-face{font-family:L;src:url(../assets/fonts/lilita-one-latin-400-normal.woff2)}
+@font-face{font-family:B;font-weight:800;src:url(../assets/fonts/baloo-2-latin-800-normal.woff2)}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0e141c;touch-action:none;overscroll-behavior:none}
+#ecran{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;inset:0;pointer-events:none;font-family:B;color:#fff}
+.av{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);width:30px;height:30px;border-radius:50%;background:#f3c7a0;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.nm{position:absolute;left:58px;top:calc(env(safe-area-inset-top,0px) + 9px);font-size:16px;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.nm small{display:block;color:#f6d77a;font-size:13px}
+.eu{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.7);display:flex;gap:6px;align-items:center}
+.eu i{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#d9a514)}
+.bt{position:absolute;pointer-events:auto;border:0;border-radius:16px;background:#ecc46e;box-shadow:0 3px 0 #a27a2a,0 6px 12px rgba(0,0,0,.35);display:grid;place-items:center;width:54px;height:54px;font-size:24px;padding:0}
+#menu{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+#menu b{display:block;width:24px;height:3px;background:#2a1c10;border-radius:2px;box-shadow:0 -7px 0 #2a1c10,0 7px 0 #2a1c10}
+#heure{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:46px;height:46px;font-size:20px;border-radius:14px;background:rgba(20,26,36,.7);box-shadow:none;color:#fff}
+#lieu{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);font-family:L;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.5);opacity:0;transition:opacity .6s;white-space:nowrap;text-align:center}
+#lieu small{display:block;font-family:B;font-size:11px;letter-spacing:3px;opacity:.85}
+#joy{position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);display:none;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<canvas id="ecran"></canvas>
+<div class="hud">
+  <div class="av"></div><div class="nm"><span id="pseudo">Moussaillon</span><small>Niv. 1 · Docker</small></div>
+  <div class="eu"><i></i><span>0,00 €</span></div>
+  <div id="lieu"><small>BATTLE DOCK</small><span id="lieuNom">La Place du Port</span></div>
+  <button class="bt" id="heure" aria-label="Jour / nuit">☾</button>
+  <button class="bt" id="menu" aria-label="Menu"><b></b></button>
+</div>
+<div id="joy"><i></i></div>
+<script src="monde.js"></script>
+</body>
+</html>
